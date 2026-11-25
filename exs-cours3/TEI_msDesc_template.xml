@@ -124,6 +124,14 @@
                                                 <location/>
                                                 <mentioned/>
                                           </stamp>
+                                          <!-- Lister les pocesseurs connus (et/ou) -->
+                                          <listPerson type="owner">
+                                                  <person></person>
+                                          </listPerson>
+                                          <!-- Liste des changements (et/ou) -->
+                                          <listEvent>
+                                                <event></event>
+                                          </listEvent>
                                     </acquisition>
                               </history>
                         </msDesc>

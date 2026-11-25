@@ -183,10 +183,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Ces éléments appartiennent à <code>&lt;msDesc&gt;</code> (description de manuscrit, dans <code>&lt;sourceDesc&gt;</code>). Ils permettent de décrire le <strong>contenu</strong> d’un manuscrit et de gérer les cas où celui-ci n’est pas une unité simple.</p>
 <section id="mscontents" class="level4">
 <h4 class="anchored" data-anchor-id="mscontents"><code>&lt;msContents&gt;</code></h4>
-<p>Décrit le contenu intellectuel du manuscrit ou d’une partie du manuscrit, soit en une série de paragraphes <code>&lt;p&gt;</code> contenant de la prose courante, soit sous une forme plus structurée, comprenant plusieurs <code>&lt;msItem&gt;</code> pour les différentes parties du manuscrit.</p>
+<p>Décrit le contenu intellectuel du manuscrit et de ses différentes parties, soit en une série de paragraphes <code>&lt;p&gt;</code> contenant de la prose courante, soit sous une forme plus structurée, comprenant plusieurs <code>&lt;msItem&gt;</code> pour les différentes parties du manuscrit.</p>
 <p>Ses principaux éléments enfants sont :</p>
 <ul>
-<li><code>&lt;summary&gt;</code> Résumé global du contenu du manuscrit, possiblement structuré en table des matières indiquant avec locus les différentes parties ⇒ Utile pour détailler l’ensemble du manuscrit</li>
+<li><code>&lt;summary&gt;</code> Résumé global du contenu du manuscrit, possiblement structuré en table des matières indiquant avec <code>&lt;locus&gt;</code> les différentes parties ⇒ Utile pour détailler l’ensemble du manuscrit</li>
 <li><code>&lt;msItem&gt;</code> Permet de décrire une partie du manuscrit constituant une unité cohérente de contenu. Les items peuvent être imbriqués (noter l’existence de <code>&lt;msItemStruct&gt;</code>)</li>
 <li><code>&lt;titlePage&gt;</code> Description du contenu de la page de titre (rappelez-vous, on a déjà décrit la page de titre du <em>Cid</em> dans un <code>&lt;front&gt;</code>)</li>
 </ul>
@@ -205,7 +205,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="msitem" class="level5">
 <h5 class="anchored" data-anchor-id="msitem">msItem</h5>
-<p>Il décrit un regroupement de textes contenus dans le manuscrit. Chaque œuvre ou section est décrite soit par du texte libre dans des <code>&lt;p&gt;</code>, soit par un <code>&lt;msItem&gt;</code> (avec <code>@n</code> pour l’ordre), contenant par exemple <code>&lt;locus&gt;</code> (folios), <code>&lt;author&gt;</code>, <code>&lt;title&gt;</code>, <code>&lt;incipit&gt;</code>, <code>&lt;explicit&gt;</code>, <code>&lt;textLang&gt;</code>.</p>
+<p>Il décrit un texte ou regroupement de textes contenus dans le manuscrit. Chaque œuvre / section / unité cohérente est décrite soit par du texte libre dans des <code>&lt;p&gt;</code>, soit par un <code>&lt;msItem&gt;</code> (avec <code>@n</code> pour l’ordre), contenant par exemple <code>&lt;locus&gt;</code> (folios), <code>&lt;author&gt;</code>, <code>&lt;title&gt;</code>, <code>&lt;incipit&gt;</code>, <code>&lt;explicit&gt;</code>, <code>&lt;textLang&gt;</code>.</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode xml code-with-copy"><code class="sourceCode xml"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">msDesc</span>&gt;</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  &lt;<span class="kw">msIdentifier</span>&gt;</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">settlement</span>&gt;Valenciennes&lt;/<span class="kw">settlement</span>&gt;</span>
@@ -322,7 +322,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="description-matérielle-du-document-le-physdesc" class="level3">
 <h3 class="anchored" data-anchor-id="description-matérielle-du-document-le-physdesc">Description matérielle du document : le <code>&lt;physDesc&gt;</code></h3>
-<p>Le physDesc contient la description physique partielle ou complète du manuscrit, éventuellement structurée en utilisant <a href="https://tei-c.org/release/doc/tei-p5-doc/fr/html/ref-model.physDescPart.html">des éléments spécialisés</a>.</p>
+<p>Le <code>&lt;physDesc&gt;</code> contient la description physique partielle ou complète du manuscrit, éventuellement structurée en utilisant <a href="https://tei-c.org/release/doc/tei-p5-doc/fr/html/ref-model.physDescPart.html">des éléments spécialisés</a>.</p>
 <p>Ses principaux éléments enfants sont :</p>
 <ul>
 <li><code>&lt;objectDesc&gt;</code> Description globale de l’objet en cours de description (dimension, type de support, etc.)</li>
@@ -351,7 +351,7 @@ objectDesc
 <ul>
 <li><code>&lt;origin&gt;</code> Information sur le contexte et les circonstances de création du manuscrit</li>
 <li><code>&lt;provenance&gt;</code> Information sur un épisode précis du manuscrit, entre sa création et son acquisition</li>
-<li><code>&lt;acquisition&gt;</code> Information sur les circonstances de l’entrée du manuscrit dans l’institution qui le détient</li>
+<li><code>&lt;acquisition&gt;</code> Liste des personnes et/ou institutions détentrice et information sur les circonstances de l’entrée du manuscrit dans l’institution qui le détient</li>
 </ul>
 <!--
 ## Exercice
@@ -359,9 +359,9 @@ objectDesc
 À l’aide de la notice de l’IRHT (Histoire du (des) volume(s)), renseignez le `<history>`
 -->
 <div class="sourceCode" id="cb6"><pre class="sourceCode xml code-with-copy"><code class="sourceCode xml"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">history</span>&gt;</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a> &lt;<span class="kw">origin</span>&gt;[…]&lt;/<span class="kw">origin</span>&gt;</span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>   &lt;<span class="kw">provenance</span>&gt;[…]&lt;/<span class="kw">provenance</span>&gt;</span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>   &lt;<span class="kw">acquisition</span>&gt;[…]&lt;/<span class="kw">acquisition</span>&gt;</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">origin</span>&gt;[…]&lt;/<span class="kw">origin</span>&gt;</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">provenance</span>&gt;[…]&lt;/<span class="kw">provenance</span>&gt;</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">acquisition</span>&gt;[…]&lt;/<span class="kw">acquisition</span>&gt;</span>
 <span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>&lt;/<span class="kw">history</span>&gt;</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <p>L’élément <code>&lt;provenance&gt;</code> peut contenir des références bibliographiques plus ou moins structurées.</p>
 </section>
@@ -402,7 +402,7 @@ objectDesc
 </tbody>
 </table>
 <p>On insère des informations dans chacun des niveaux. Les trois niveaux peuvent avoir un élément <code>&lt;title&gt;</code>, qui prend alors un attribut <code>@level</code> dont la valeur peut être : <code>a</code> (analytique : article, chapitre), <code>m</code> (monographie), <code>j</code> (revue), <code>s</code> (collection).</p>
-<p>L’ordre des éléments est fixe <code>&lt;analytic&gt;</code> → <code>&lt;monogr&gt;</code> → <code>&lt;series&gt;</code> (plus plus profond au plus englobant). <code>&lt;monogr&gt;</code> contient un élément <code>&lt;imprint&gt;</code> qui contient la plupart des informations concernant la monographie ou le numéro de revue, par exemple <code>&lt;biblScope&gt;</code> pour situer la <em>partie</em> dans le <em>tout</em>.</p>
+<p>L’ordre des éléments est fixe <code>&lt;analytic&gt;</code> → <code>&lt;monogr&gt;</code> → <code>&lt;series&gt;</code> (du plus profond au plus englobant). <code>&lt;monogr&gt;</code> contient un élément <code>&lt;imprint&gt;</code> qui contient la plupart des informations concernant la monographie ou le numéro de revue, par exemple <code>&lt;biblScope&gt;</code> pour situer la <em>partie</em> dans le <em>tout</em>.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="media/biblstruct_structure.png" class="img-fluid figure-img"></p>
@@ -455,6 +455,7 @@ objectDesc
 </section>
 <section id="pour-un-chapitre-dans-un-ouvrage-collectif" class="level4">
 <h4 class="anchored" data-anchor-id="pour-un-chapitre-dans-un-ouvrage-collectif">Pour un chapitre dans un ouvrage collectif</h4>
+<p>L’<code>&lt;analytic&gt;</code> décrit le chapitre, le <code>&lt;monogr&gt;</code> décrit l’ouvrage qui le contient.</p>
 <div class="sourceCode" id="cb9"><pre class="sourceCode xml code-with-copy"><code class="sourceCode xml"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">biblStruct</span>&gt;</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  &lt;<span class="kw">analytic</span>&gt;</span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">author</span>&gt;&lt;<span class="kw">persName</span>&gt;&lt;<span class="kw">surname</span>&gt;Dupont&lt;/<span class="kw">surname</span>&gt;&lt;/<span class="kw">persName</span>&gt;&lt;/<span class="kw">author</span>&gt;</span>
@@ -489,11 +490,11 @@ objectDesc
 <section id="un-exemple-de-workflow-avec-la-tei" class="level3">
 <h3 class="anchored" data-anchor-id="un-exemple-de-workflow-avec-la-tei">Un exemple de workflow avec la TEI</h3>
 <ol type="1">
-<li>analyse documentaire, qui consiste à déterminer la structure hiérarchique des documents</li>
-<li>Commencer à concevoir un schéma c’est-à-dire une grammaire formelle définissant les emplacements autorisés et interdits pour les différents éléments et attributs qu’on souhaite utiliser</li>
-<li>Commencer à baliser le document en respectant ce schéma et à le valider, c’est-à-dire vérifier que le balisage utilisé est strictement conforme aux règles établies par le schéma.</li>
-<li>Se rendre compte que le texte butte sur le schéma</li>
-<li>Modifier le schéma (plus ou moins contraignant)</li>
+<li>Analyse documentaire, qui consiste à déterminer la structure hiérarchique des documents, et commencer à encoder un ou deux documents.</li>
+<li>Commencer à concevoir un schéma c’est-à-dire une grammaire formelle définissant les emplacements autorisés et interdits pour les différents éléments et attributs qu’on souhaite utiliser (ODD).</li>
+<li>Commencer l’encodage du corpus en respectant ce schéma et à le valider, c’est-à-dire vérifier que cet encodage est strictement conforme aux règles établies par le schéma.</li>
+<li>Se rendre compte que le texte butte sur le schéma.</li>
+<li>Modifier le schéma (plus ou moins contraignant).</li>
 <li>Quand on a changé le schéma il faut souvent ajuster le balisage en fonction.</li>
 </ol>
 </section>
@@ -574,7 +575,7 @@ objectDesc
 <p>Les classes sont un autre moyen de regrouper les composant, transversalement aux modules.</p>
 <p>Elles sont définies dans un module mais peuvent porter sur des éléments d’un autre. Les éléments héritent des propriétés de la classe à laquelle ils appartiennent.</p>
 <ul>
-<li>les <strong>classes de modèle</strong> (<code>model.*</code>) regroupent des éléments qui jouent un rôle équivalent, par exemple <code>model.pPart.data</code> pour les noms, dates, lieux ; ce sont des éléments qu’on va retrouver plus ou moins aux mêmes endroits des documents, quel que soit le type de document.</li>
+<li>les <strong>classes de modèle</strong> (<code>model.*</code>) regroupent des éléments qui jouent un rôle équivalent. Ce sont des éléments qu’on va retrouver plus ou moins aux mêmes endroits des documents, quel que soit le type de document.</li>
 <li>les <strong>classes d’attributs</strong> (<code>att.*</code>) regroupe les éléments selon des attributs partagés.</li>
 </ul>
 </section>
@@ -610,12 +611,12 @@ objectDesc
 </section>
 <section id="les-macros" class="level3">
 <h3 class="anchored" data-anchor-id="les-macros">Les macros</h3>
-<p>Les macros définissent des raccourcis pour désigner les valeurs attendues au sein des éléments/attributs.</p>
+<p>Les macros définissent des raccourcis pour désigner les contenus attendus au sein des éléments/attributs.</p>
 <ul>
 <li>types de contenus standardisés (par exemple <a href="https://www.tei-c.org/release/doc/tei-p5-doc/en/html/ref-macro.paraContent.html">macro.paraContent</a>) ;</li>
 <li>valeurs autorisées (par exemple <a href="https://www.tei-c.org/release/doc/tei-p5-doc/fr/html/ref-teidata.count.html">data.count</a>).</li>
 </ul>
-<p>Elles sont utilisées dans les modèles de contenu pour faire référence à des séquences rencontrées dans des éléments.</p>
+<p>Elles sont utilisées dans les modèles de contenu pour faire référence à des séquences autorisées dans des éléments.</p>
 <section id="quest-ce-que-cest-le-modèle-de-contenu" class="level4">
 <h4 class="anchored" data-anchor-id="quest-ce-que-cest-le-modèle-de-contenu">Qu’est-ce que c’est le modèle de contenu ?</h4>
 <p>Chaque élément de la TEI obéit à un <strong>modèle de contenu</strong> : une règle qui définit ce qu’il a le droit de contenir, dans quel ordre et combien de fois. C’est ce que vérifie Oxygen quand il souligne une balise en rouge. Le modèle se lit dans la fiche de l’élément, à la rubrique « Content model ».</p>
@@ -633,13 +634,13 @@ objectDesc
 <span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>&lt;/<span class="kw">content</span>&gt;</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <ol type="1">
 <li><code>&lt;content&gt;</code> : on entre dans la définition du modèle de contenu.</li>
-<li><code>&lt;alternate&gt;</code> : on fait choisit parmi les choix suivant, dans l’ordre qu’on veut…</li>
-<li><code>minOccurs="0" maxOccurs="unbounded"</code> : ce choix peut ne jamais apparaître (contenu vide) ou se répéter <strong>autant de fois que l’on veut</strong>. L’ordre est donc libre.</li>
+<li><code>&lt;alternate&gt;</code> : parmi les choix suivant, dans l’ordre qu’on veut…</li>
+<li><code>minOccurs="0" maxOccurs="unbounded"</code> : ce choix peut ne jamais apparaître (contenu vide) ou se répéter <strong>autant de fois que l’on veut</strong>.</li>
 <li><code>&lt;textNode/&gt;</code> : du <strong>texte brut</strong> est autorisé.</li>
 <li><code>&lt;classRef key="model.limitedPhrase"/&gt;</code> : tout élément de la classe <code>model.limitedPhrase</code> est autorisé. Cette classe regroupe des éléments de niveau « mot » ou « expression » (par exemple <code>&lt;persName&gt;</code>, <code>&lt;placeName&gt;</code>, <code>&lt;date&gt;</code>, <code>&lt;foreign&gt;</code>), donc elle exclut une partie des éléments de <code>model.phrase</code>.</li>
-<li><code>&lt;classRef key="model.inter"/&gt;</code> : tout élément de la classe <code>model.inter</code> est autorisé. Ce sont des éléments qui peuvent apparaître <strong>à l’intérieur comme entre</strong> des blocs de texte (listes, citations, notes, etc.).</li>
+<li><code>&lt;classRef key="model.inter"/&gt;</code> : tout élément de la classe <code>model.inter</code> est autorisé. Ce sont des éléments qui peuvent apparaître <strong>à l’intérieur ou entre</strong> des blocs de texte (listes, citations, notes, etc.).</li>
 </ol>
-<p><strong>Traduction :</strong> La <code>macro.limitedContent</code> déscrit du texte, mélangé librement avec des expressions plus petites que des phrases et des éléments dits <em>intermédiaires</em> comme des citations ou des notes, dans n’importe quel ordre et en nombre quelconque.</p>
+<p><strong>Traduction :</strong> La <code>macro.limitedContent</code> décrit du texte, mélangé librement avec des expressions plus petites que des phrases et des éléments dits <em>intermédiaires</em> comme des citations ou des notes, dans n’importe quel ordre et en nombre quelconque.</p>
 <p><a href="https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-desc.html"><code>&lt;desc&gt;</code></a></p>
 <div class="sourceCode" id="cb11"><pre class="sourceCode xml code-with-copy"><code class="sourceCode xml"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">content</span>&gt;</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a> &lt;<span class="kw">macroRef</span><span class="ot"> key=</span><span class="st">"macro.limitedContent"</span>/&gt;</span>
@@ -650,7 +651,8 @@ objectDesc
 </ol>
 <p><strong>Traduction :</strong> <code>&lt;desc&gt;</code> accepte le même contenu que <code>macro.limitedContent</code>.</p>
 <p><strong>Exemple valide :</strong></p>
-<div class="sourceCode" id="cb12"><pre class="sourceCode xml code-with-copy"><code class="sourceCode xml"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">desc</span>&gt;Note tironienne pour &lt;<span class="kw">foreign</span><span class="ot"> xml:lang=</span><span class="st">"la"</span>&gt;et&lt;/<span class="kw">foreign</span>&gt;, abréviation courante.&lt;/<span class="kw">desc</span>&gt;</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb12"><pre class="sourceCode xml code-with-copy"><code class="sourceCode xml"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">desc</span>&gt;Note tironienne pour &lt;<span class="kw">foreign</span><span class="ot"> xml:lang=</span><span class="st">"la"</span>&gt;et&lt;/<span class="kw">foreign</span>&gt;, abréviation </span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>    courante.&lt;/<span class="kw">desc</span>&gt;</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <p>Le texte et <code>&lt;foreign&gt;</code> (de la classe <code>model.limitedPhrase</code>) sont mélangés librement.</p>
 <p><strong>Exemple invalide :</strong></p>
 <div class="sourceCode" id="cb13"><pre class="sourceCode xml code-with-copy"><code class="sourceCode xml"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">desc</span>&gt;&lt;<span class="kw">p</span>&gt;Note tironienne.&lt;/<span class="kw">p</span>&gt;&lt;/<span class="kw">desc</span>&gt;</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
@@ -672,7 +674,7 @@ objectDesc
 <section id="principe" class="level4">
 <h4 class="anchored" data-anchor-id="principe">Principe</h4>
 <p>Si XML c’est la <strong>langue</strong>, l’espace de nom ce serait le <strong>lexique</strong>. C’est une propriété d’appartenance des éléments. Et ce lexique est associé à une utilisation particulière (on parle d’une <strong>application XML</strong>) et à une <strong>URI unique</strong>.</p>
-<p>Certains documents combinent des balises issues de plusieurs <strong>applications</strong> XML, donc qui appartiennent à plusieurs espaces de nom. Par exemple, un document XHTML peut contenir à la fois des images SVG et des équations MathML. Une feuille de style XSLT contiendra à la fois des instructions XSLT et des éléments issus du vocabulaire de l’arbre de résultat.</p>
+<p>Certains documents combinent des balises issues de plusieurs <strong>applications</strong> XML, donc qui appartiennent à plusieurs espaces de nom. Par exemple, un document XHTML peut contenir à la fois des images SVG et des équations MathML. Donc dans les documents TEI, il n’y a pas que des balises TEI. Une feuille de style XSLT contiendra à la fois des instructions XSLT et des éléments issus du vocabulaire de l’arbre de résultat.</p>
 <p>On a donc créé une technologie particulière, exprimée dans une syntaxe déclarative, pour gérer différents vocabulaires XML au sein d’un même projet.</p>
 <p>Cela a deux fonctions :</p>
 <ol type="1">
