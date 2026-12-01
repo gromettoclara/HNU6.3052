@@ -7485,7 +7485,7 @@ main {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><img alt="" src="media/XMD.png"/></p>
+<p><img alt="Modèle XMD" src="media/XMD.png"/></p>
 </div>
 </div>
 </div>
@@ -7534,7 +7534,7 @@ main {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Relations-bidirectionnelles-entre-les-%C3%A9l%C3%A9ments">Relations bidirectionnelles entre les éléments<a class="anchor-link" href="#Relations-bidirectionnelles-entre-les-%C3%A9l%C3%A9ments">¶</a></h2><p><img alt="" src="media/axe.png"/></p>
+<h2 id="Relations-bidirectionnelles-entre-les-%C3%A9l%C3%A9ments">Relations bidirectionnelles entre les éléments<a class="anchor-link" href="#Relations-bidirectionnelles-entre-les-%C3%A9l%C3%A9ments">¶</a></h2><p><img alt="Axes et relation au nœud de contexte" src="media/axe.png"/></p>
 </div>
 </div>
 </div>
@@ -7602,13 +7602,15 @@ main {
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="D%C3%A9signation-d%E2%80%99une-localisation">Désignation d’une localisation<a class="anchor-link" href="#D%C3%A9signation-d%E2%80%99une-localisation">¶</a></h2><p>Une expression XPath définit un chemin de localisation, constitué de pas de localisation ("étape du chemin") séparés par le caractère <code>/</code>.</p>
+<p>Par exemple : <code>/bibliotheque/rayon/livre/titre</code>.</p>
+<p>Chaque morceau entre <code>/</code> est un pas de localisation (une étape du trajet).</p>
 <p>Les pas sont définis par :</p>
 <div style="display:flex; flex-direction:column; gap:4px; width:800px; font-family:monospace;">
 <div style="display:flex; gap:4px;">
 <div style="width:33%; min-height:140px; text-align:center; display:flex; flex-direction:column; align-items:center; justify-content:center; background-color:#DCE9F7; border:2px solid #1B3B5F; box-sizing:border-box; font-size:18px; padding:8px;">
 <strong>Un Axe</strong>
 <br/>
-Sens dans lequel l’arbre doit être parcouru parcouru (parent::, descendant::)
+Sens dans lequel l’arbre doit être parcouru (parent::, descendant::)
 </div>
 <div style="width:33%; min-height:140px; text-align:center; display:flex; flex-direction:column; align-items:center; justify-content:center; background-color:#7FA6D1; border:2px solid #1B3B5F; box-sizing:border-box; font-size:18px; padding:8px;">
 <strong>Le test de nœud</strong>
@@ -7626,7 +7628,7 @@ Indiqué entre […] pour préciser une caractéristique du nœud
 </div>
 </div>
 </div>
-</div><div class="fragment">
+</div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b0906e91-f2e1-42ca-9c9b-88a7b25a14d0">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
@@ -7634,19 +7636,25 @@ Indiqué entre […] pour préciser une caractéristique du nœud
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p>Ce qui donne la syntaxe de localisation suivante :</p>
-<div class="highlight"><pre><span></span>[Prédicat(s)](axe::nœud[predicat1][predicat2]…)
+<div class="highlight"><pre><span></span>axe::test[prédicat(s)]
+</pre></div>
+<p>Syntaxe de trajet :</p>
+<div class="highlight"><pre><span></span>/child::bibliotheque/child::rayon/child::livre[@lang="fr"]/titre
+</pre></div>
+<p>La direction par défaut est <code>child::</code>, on peut l'omettre :</p>
+<div class="highlight"><pre><span></span>/bibliotheque/livre[@langue="fr"]/titre
 </pre></div>
 </div>
 </div>
 </div>
-</div></div></section></section><section><section>
+</div></section></section><section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=87dba8506d4acff4">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Types-de-n%C5%93uds-courants">Types de nœuds courants<a class="anchor-link" href="#Types-de-n%C5%93uds-courants">¶</a></h3><table>
+<h3 id="Types-de-n%C5%93uds-courants-:-qui-cherche-t-ton-?">Types de nœuds courants : <em>qui cherche-t-ton</em> ?<a class="anchor-link" href="#Types-de-n%C5%93uds-courants-:-qui-cherche-t-ton-?">¶</a></h3><table>
 <thead>
 <tr>
 <th>Syntaxe</th>
@@ -7673,8 +7681,8 @@ Indiqué entre […] pour préciser une caractéristique du nœud
 </tbody>
 </table>
 <h3 id="Exemples">Exemples<a class="anchor-link" href="#Exemples">¶</a></h3><p><code>/TEI/teiHeader//titleStmt/title</code> L'élément <code>title</code> et son contenu <code>&lt;title type="play"&gt;Le Misanthrope&lt;/title&gt;</code></p>
-<p><code>/TEI/teiHeader//titleStmt/title/text()</code> La chaîne de caractère contenu dans l’élément <code>title</code> « Le Misanthrope »</p>
-<p><code>/TEI/teiHeader//titleStmt/title/@type</code> La valeur de l’attribut type de l’élément <code>title</code> « play »</p>
+<p><code>/TEI/teiHeader//titleStmt/title/text()</code> La chaîne de caractère contenu dans l’élément <code>title</code> "Le Misanthrope"</p>
+<p><code>/TEI/teiHeader//titleStmt/title/@type</code> La valeur de l’attribut type de l’élément <code>title</code> "play"</p>
 </div>
 </div>
 </div>
@@ -7694,7 +7702,39 @@ Indiqué entre […] pour préciser une caractéristique du nœud
 </div>
 </div>
 </div>
-</div></section></section><section><section>
+</div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ab7735dd-1611-4fde-ae2d-75939f463ef0">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>👩🏻‍💻 Attrapez dans le document <code>[Sonnet_Automne_TEI.xml](https://github.com/gromettoclara/HNU6.3052/blob/main/exs-cours4/Sonnet_Automne_TEI.xml)</code> :</p>
+<ul>
+<li><code>/TEI/text/body/lg/@type</code></li>
+<li>Les quatrains et les tercets</li>
+<li>Le titre du poème</li>
+</ul>
+</div>
+</div>
+</div>
+</div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1a251e8e-3ef2-4e1b-86a5-fc2dee75913b">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>👩🏻‍💻 Attrapez dans le document <code>[Sonnet_Automne_TEI.xml](https://github.com/gromettoclara/HNU6.3052/blob/main/exs-cours4/Sonnet_Automne_TEI.xml)</code> :</p>
+<ul>
+<li><code>/TEI/text/body/lg/@type</code></li>
+<li><code>/TEI/text/body/lg/lg</code></li>
+<li>Le titre du poème</li>
+</ul>
+</div>
+</div>
+</div>
+</div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1e2f380107f06a1a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
@@ -7787,7 +7827,39 @@ Indiqué entre […] pour préciser une caractéristique du nœud
 </div>
 </div>
 </div>
-</div></section></section><section><section>
+</div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2ef3915a-b154-4604-a813-01298b8e9c51">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="Syntaxe-axe-attribute">Syntaxe axe attribute<a class="anchor-link" href="#Syntaxe-axe-attribute">¶</a></h3><p><code>/TEI/*/p/attribute::n</code></p>
+<p>La valeur de l’attribut <code>n</code> des éléments <code>p</code> contenus dans le document</p>
+<h3 id="Syntaxe-axe-parent">Syntaxe axe parent<a class="anchor-link" href="#Syntaxe-axe-parent">¶</a></h3><p><code>/TEI/*/p/parent::*</code></p>
+<p>Qu'est-ce que j'attrape ?</p>
+<h3 id="Combinaison">Combinaison<a class="anchor-link" href="#Combinaison">¶</a></h3><p><code>/TEI/*/lg/(preceding-sibling::*|following-sibling::*)</code></p>
+<p>Qu'est-ce que j'attrape ?</p>
+</div>
+</div>
+</div>
+</div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=bedd9648-4efd-45cc-957b-5cbb1f770009">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="Syntaxe-axe-attribute">Syntaxe axe attribute<a class="anchor-link" href="#Syntaxe-axe-attribute">¶</a></h3><p><code>/TEI/*/p/attribute::n</code></p>
+<p>La valeur de l’attribut <code>n</code> des éléments <code>p</code> contenus dans le document</p>
+<h3 id="Syntaxe-axe-parent">Syntaxe axe parent<a class="anchor-link" href="#Syntaxe-axe-parent">¶</a></h3><p><code>/TEI/*/p/parent::*</code></p>
+<p>Les éléments qui contiennent directement un <code>p</code></p>
+<h3 id="Combinaison">Combinaison<a class="anchor-link" href="#Combinaison">¶</a></h3><p><code>/TEI/*/lg/(preceding-sibling::*|following-sibling::*)</code></p>
+<p>Qu'est-ce que j'attrape ?</p>
+</div>
+</div>
+</div>
+</div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=71e819ea04f857d3">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
@@ -7866,7 +7938,109 @@ Indiqué entre […] pour préciser une caractéristique du nœud
 </div>
 </div>
 </div>
-</div></section></section><section><section>
+</div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d2724ccc-f23c-4aa2-b1a7-8e39f3161aae">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><code>//p</code> tous les éléments <code>p</code> peu importe où dans l'arborescence</p>
+<p><code>//p/@n</code> ?</p>
+<p><code>//div//p</code> ?</p>
+<p><code>.//p</code> ?</p>
+<p><code>//p/..</code> ?</p>
+<p><code>//p/parent::div</code> ?</p>
+<p><code>//lg//text()</code> ?</p>
+</div>
+</div>
+</div>
+</div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2491bad8-4512-4b05-b0d8-e1db815679de">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><code>//p</code> tous les éléments <code>p</code> peu importe où dans l'arborescence</p>
+<p><code>//p/@n</code> la valeur des attributs <code>n</code> des éléments <code>p</code></p>
+<p><code>//div//p</code> ?</p>
+<p><code>.//p</code> ?</p>
+<p><code>//p/..</code> ?</p>
+<p><code>//p/parent::div</code> ?</p>
+<p><code>//lg//text()</code> ?</p>
+</div>
+</div>
+</div>
+</div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=342a0078-0944-44af-b830-0eccbb6c264a">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><code>//p</code> tous les éléments <code>p</code> peu importe où dans l'arborescence</p>
+<p><code>//p/@n</code> la valeur des attributs <code>n</code> des éléments <code>p</code></p>
+<p><code>//div//p</code> Tous les éléments <code>p</code> descendants d'un élément <code>div</code> dans le document</p>
+<p><code>.//p</code> ?</p>
+<p><code>//p/..</code> ?</p>
+<p><code>//p/parent::div</code> ?</p>
+<p><code>//lg//text()</code> ?</p>
+</div>
+</div>
+</div>
+</div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=aad100e3-a9a1-49af-b633-ad9c6978cc0e">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><code>//p</code> tous les éléments <code>p</code> peu importe où dans l'arborescence</p>
+<p><code>//p/@n</code> la valeur des attributs <code>n</code> des éléments <code>p</code></p>
+<p><code>//div//p</code> Tous les éléments <code>p</code> descendants d'un élément <code>div</code> dans le document</p>
+<p><code>.//p</code> Tous les éléments <code>p</code> descendant du nœud courant</p>
+<p><code>//p/..</code> ?</p>
+<p><code>//p/parent::div</code> ?</p>
+<p><code>//lg//text()</code> ?</p>
+</div>
+</div>
+</div>
+</div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0794371f-9644-4a10-99cb-e89bcc71cda8">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><code>//p</code> tous les éléments <code>p</code> peu importe où dans l'arborescence</p>
+<p><code>//p/@n</code> la valeur des attributs <code>n</code> des éléments <code>p</code></p>
+<p><code>//div//p</code> Tous les éléments <code>p</code> descendants d'un élément <code>div</code> dans le document</p>
+<p><code>.//p</code> Tous les éléments <code>p</code> descendant du nœud courant</p>
+<p><code>//p/..</code> Les éléments contenant directement un élément <code>p</code></p>
+<p><code>//p/parent::div</code> ?</p>
+<p><code>//lg//text()</code> ?</p>
+</div>
+</div>
+</div>
+</div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=beb465f8-ecbb-4c73-a80d-cdf16b06b5aa">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><code>//p</code> tous les éléments <code>p</code> peu importe où dans l'arborescence</p>
+<p><code>//p/@n</code> la valeur des attributs <code>n</code> des éléments <code>p</code></p>
+<p><code>//div//p</code> Tous les éléments <code>p</code> descendants d'un élément <code>div</code> dans le document</p>
+<p><code>.//p</code> Tous les éléments <code>p</code> descendant du nœud courant</p>
+<p><code>//p/..</code> Les éléments contenant directement un élément <code>p</code></p>
+<p><code>//p/parent::div</code> Les <code>div</code> contenant directement un <code>p</code></p>
+<p><code>//lg//text()</code> ?</p>
+</div>
+</div>
+</div>
+</div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d704b49e7c78338f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
@@ -7898,7 +8072,67 @@ Indiqué entre […] pour préciser une caractéristique du nœud
 </div>
 </div>
 </div>
-</div></section></section><section><section>
+</div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=accf8455-fd84-4bfb-ac43-befe304be2bf">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><code>//figure</code> Tous les éléments <code>figure</code> du document</p>
+<p><code>//*/*</code> ?</p>
+<p><code>//book/title</code> ?</p>
+<p><code>chapter//footnote</code> ?</p>
+<p><code>.//footnote</code> ?</p>
+</div>
+</div>
+</div>
+</div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=249b6991-81e8-4635-9905-e8a617035808">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><code>//figure</code> Tous les éléments <code>figure</code> du document</p>
+<p><code>//*/*</code> Tous les éléments qui sont les enfants directs d’un élément quelconque du document</p>
+<p><code>//book/title</code> ?</p>
+<p><code>chapter//footnote</code> ?</p>
+<p><code>.//footnote</code> ?</p>
+</div>
+</div>
+</div>
+</div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=da786a40-e3ab-47de-bb89-09259d46ad14">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><code>//figure</code> Tous les éléments <code>figure</code> du document</p>
+<p><code>//*/*</code> Tous les éléments qui sont les enfants directs d’un élément quelconque du document</p>
+<p><code>//book/title</code> Tous les éléments <code>title</code> enfants d'un élément <code>book</code> dans le document</p>
+<p><code>chapter//footnote</code> ?</p>
+<p><code>.//footnote</code> ?</p>
+</div>
+</div>
+</div>
+</div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c0cb3c25-c167-4c4b-acbf-fd3b253da10e">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><code>//figure</code> Tous les éléments <code>figure</code> du document</p>
+<p><code>//*/*</code> Tous les éléments qui sont les enfants directs d’un élément quelconque du document</p>
+<p><code>//book/title</code> Tous les éléments <code>title</code> enfants d'un élément <code>book</code> dans le document</p>
+<p><code>chapter//footnote</code> Tous les éléments <code>footnote</code> descendant d'un élément <code>chapter</code> dans le document</p>
+<p><code>.//footnote</code> ?</p>
+</div>
+</div>
+</div>
+</div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=609eba377ef0a14">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
@@ -8029,7 +8263,77 @@ contenu "Cendrillon"</p>
 </div>
 </div>
 </div>
-</div></section></section><section><section>
+</div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=212f6e14-2b80-4028-996d-849db6ab0576">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="%F0%9F%91%A9%F0%9F%8F%BB%E2%80%8D%F0%9F%92%BB-Traduire-en-expression-XPath-(Notre-Dame-de-Paris.xml)">👩🏻‍💻 Traduire en expression XPath (<a href="https://github.com/gromettoclara/HNU6.3052/blob/main/exs-cours4/Notre-Dame-de-Paris.xml">Notre-Dame-de-Paris.xml</a>)<a class="anchor-link" href="#%F0%9F%91%A9%F0%9F%8F%BB%E2%80%8D%F0%9F%92%BB-Traduire-en-expression-XPath-(Notre-Dame-de-Paris.xml)">¶</a></h2><p>Le second <code>p</code> de la première <code>div</code> du <code>body</code></p>
+<p><code>//body//div[1]/p[2]</code></p>
+<p>Les <code>p</code> au sein du <code>text</code> qui contiennent des <code>persName</code></p>
+<p>Les <code>placeName</code> dont la valeur est "Paris"</p>
+<p>La troisième mention du <code>persName</code> "Gringoire"</p>
+<p>La deuxième <code>div</code> contenue directement ou non dans la quatrième <code>div</code></p>
+</div>
+</div>
+</div>
+</div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ff9aa575-74f4-4aab-b0b7-2a9d45428bc9">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="%F0%9F%91%A9%F0%9F%8F%BB%E2%80%8D%F0%9F%92%BB-Traduire-en-expression-XPath-(Notre-Dame-de-Paris.xml)">👩🏻‍💻 Traduire en expression XPath (<a href="https://github.com/gromettoclara/HNU6.3052/blob/main/exs-cours4/Notre-Dame-de-Paris.xml">Notre-Dame-de-Paris.xml</a>)<a class="anchor-link" href="#%F0%9F%91%A9%F0%9F%8F%BB%E2%80%8D%F0%9F%92%BB-Traduire-en-expression-XPath-(Notre-Dame-de-Paris.xml)">¶</a></h2><p>Le second <code>p</code> de la première <code>div</code> du <code>body</code></p>
+<p><code>//body//div[1]/p[2]</code></p>
+<p>Les <code>p</code> au sein du <code>text</code> qui contiennent des <code>persName</code></p>
+<p><code>//text//p[descendant::persName]</code></p>
+<p>Les <code>placeName</code> dont la valeur est "Paris"</p>
+<p>La troisième mention du <code>persName</code> "Gringoire"</p>
+<p>La deuxième <code>div</code> contenue directement ou non dans la quatrième <code>div</code></p>
+</div>
+</div>
+</div>
+</div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=987e25ae-6733-459a-9df5-4bffbc8b8f13">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="%F0%9F%91%A9%F0%9F%8F%BB%E2%80%8D%F0%9F%92%BB-Traduire-en-expression-XPath-(Notre-Dame-de-Paris.xml)">👩🏻‍💻 Traduire en expression XPath (<a href="https://github.com/gromettoclara/HNU6.3052/blob/main/exs-cours4/Notre-Dame-de-Paris.xml">Notre-Dame-de-Paris.xml</a>)<a class="anchor-link" href="#%F0%9F%91%A9%F0%9F%8F%BB%E2%80%8D%F0%9F%92%BB-Traduire-en-expression-XPath-(Notre-Dame-de-Paris.xml)">¶</a></h2><p>Le second <code>p</code> de la première <code>div</code> du <code>body</code></p>
+<p><code>//body//div[1]/p[2]</code></p>
+<p>Les <code>p</code> au sein du <code>text</code> qui contiennent des <code>persName</code></p>
+<p><code>//text//p[descendant::persName]</code></p>
+<p>Les <code>placeName</code> dont la valeur est "Paris"</p>
+<p><code>//placeName[.="Paris"]</code></p>
+<p>La troisième mention du <code>persName</code> "Gringoire"</p>
+<p>La deuxième <code>div</code> contenue directement ou non dans la quatrième <code>div</code></p>
+</div>
+</div>
+</div>
+</div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=bdc3dad0-9050-47a8-a520-e2183de8acce">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="%F0%9F%91%A9%F0%9F%8F%BB%E2%80%8D%F0%9F%92%BB-Traduire-en-expression-XPath-(Notre-Dame-de-Paris.xml)">👩🏻‍💻 Traduire en expression XPath (<a href="https://github.com/gromettoclara/HNU6.3052/blob/main/exs-cours4/Notre-Dame-de-Paris.xml">Notre-Dame-de-Paris.xml</a>)<a class="anchor-link" href="#%F0%9F%91%A9%F0%9F%8F%BB%E2%80%8D%F0%9F%92%BB-Traduire-en-expression-XPath-(Notre-Dame-de-Paris.xml)">¶</a></h2><p>Le second <code>p</code> de la première <code>div</code> du <code>body</code></p>
+<p><code>//body//div[1]/p[2]</code></p>
+<p>Les <code>p</code> au sein du <code>text</code> qui contiennent des <code>persName</code></p>
+<p><code>//text//p[descendant::persName]</code></p>
+<p>Les <code>placeName</code> dont la valeur est "Paris"</p>
+<p><code>//placeName[.="Paris"]</code></p>
+<p>La troisième mention du <code>persName</code> "Gringoire"</p>
+<p><code>(//persName[.="Gringoire"])[3]</code> ⚠️ parenthèses</p>
+<p>La deuxième <code>div</code> contenue directement ou non dans la quatrième <code>div</code></p>
+</div>
+</div>
+</div>
+</div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6ac5ebe91c244cb3">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
@@ -8109,7 +8413,19 @@ contenu "Cendrillon"</p>
 </div>
 </div>
 </div>
-</div></section></section><section><section>
+</div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1bab40e0-594d-4760-90ba-3a18ea868024">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><code>l[@n &gt; 2]</code> Les éléments <code>l</code> dont la valeur de l'attribut <code>n</code> est supérieur à 2</p>
+<p><code>lg[@type != "tercet" and @n &lt; 2]</code> ?</p>
+</div>
+</div>
+</div>
+</div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cd820d8300c05f2c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
@@ -8190,10 +8506,12 @@ contenu "Cendrillon"</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="DTD">DTD<a class="anchor-link" href="#DTD">¶</a></h2><div class="highlight"><pre><span></span><span class="cp">&lt;!ELEMENT texte (chapitre+)&gt;</span>
+<h2 id="DTD">DTD<a class="anchor-link" href="#DTD">¶</a></h2><div class="highlight"><pre><span></span><span class="cp">&lt;!DOCTYPE texte [</span>
+<span class="cp">&lt;!ELEMENT texte (chapitre+)&gt;</span>
 <span class="cp">&lt;!ELEMENT chapitre (titre?, paragraphe+)&gt;</span>
 <span class="cp">&lt;!ELEMENT titre (#PCDATA)&gt;</span>
-<span class="cp">&lt;!ATTLIST chapitre n CDATA #REQUIRED&gt;</span>
+<span class="cp">&lt;!ELEMENT paragraphe (#PCDATA)&gt;</span>
+<span class="cp">&lt;!ATTLIST chapitre n CDATA #REQUIRED&gt;</span>]&gt;
 </pre></div>
 <ul>
 <li>Langage historique</li>
@@ -8211,14 +8529,16 @@ contenu "Cendrillon"</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="XML-Schema">XML Schema<a class="anchor-link" href="#XML-Schema">¶</a></h2><div class="highlight"><pre><span></span><span class="nt">&lt;xs:element</span><span class="w"> </span><span class="na">name=</span><span class="s">"texte"</span><span class="w"> </span><span class="na">maxOccurs=</span><span class="s">"unbounded"</span><span class="nt">&gt;</span>
+<h2 id="XML-Schema">XML Schema<a class="anchor-link" href="#XML-Schema">¶</a></h2><div class="highlight"><pre><span></span><span class="nt">&lt;xs:schema</span><span class="w"> </span><span class="na">xmlns:xs=</span><span class="s">"http://www.w3.org/2001/XMLSchema"</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;xs:element</span><span class="w"> </span><span class="na">name=</span><span class="s">"chapitre"</span><span class="nt">&gt;</span>
 <span class="w">    </span><span class="nt">&lt;xs:complexType&gt;</span>
-<span class="w">        </span><span class="nt">&lt;xs:sequence&gt;</span>
-<span class="w">            </span><span class="nt">&lt;xs:element</span><span class="w"> </span><span class="na">name=</span><span class="s">"titre"</span><span class="w"> </span><span class="na">type=</span><span class="s">"xs:string"</span><span class="nt">/&gt;</span>
-<span class="w">            </span><span class="nt">&lt;xs:element</span><span class="w"> </span><span class="na">name=</span><span class="s">"chap"</span><span class="w"> </span><span class="na">type=</span><span class="s">"xs:decimal"</span><span class="w"> </span><span class="na">minOccurs=</span><span class="s">"0"</span><span class="nt">/&gt;</span>
-<span class="w">        </span><span class="nt">&lt;/xs:sequence&gt;</span>
+<span class="w">      </span><span class="nt">&lt;xs:sequence&gt;</span>
+<span class="w">        </span><span class="nt">&lt;xs:element</span><span class="w"> </span><span class="na">name=</span><span class="s">"titre"</span><span class="w"> </span><span class="na">type=</span><span class="s">"xs:string"</span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;xs:element</span><span class="w"> </span><span class="na">name=</span><span class="s">"paragraphe"</span><span class="w"> </span><span class="na">type=</span><span class="s">"xs:string"</span><span class="w"> </span><span class="na">minOccurs=</span><span class="s">"0"</span><span class="w"> </span><span class="na">maxOccurs=</span><span class="s">"unbounded"</span><span class="nt">/&gt;</span>
+<span class="w">      </span><span class="nt">&lt;/xs:sequence&gt;</span>
+<span class="w">      </span><span class="nt">&lt;xs:attribute</span><span class="w"> </span><span class="na">name=</span><span class="s">"chap"</span><span class="w"> </span><span class="na">type=</span><span class="s">"xs:positiveInteger"</span><span class="w"> </span><span class="na">use=</span><span class="s">"required"</span><span class="nt">/&gt;</span>
 <span class="w">    </span><span class="nt">&lt;/xs:complexType&gt;</span>
-<span class="nt">&lt;/xs:element&gt;</span>
+<span class="nt">&lt;/xs:schema&gt;</span>
 </pre></div>
 <ul>
 <li>Recommandation du W3C</li>
@@ -8322,7 +8642,7 @@ contenu "Cendrillon"</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><img alt="" src="media/validation.png"/></p>
+<p><img alt="Exploiter un schéma ODD" src="media/validation.png"/></p>
 </div>
 </div>
 </div>

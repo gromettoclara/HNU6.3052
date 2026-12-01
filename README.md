@@ -22,7 +22,7 @@
 
 3. Notes rédigées
 
-[Cours 1](https://gromettoclara.github.io/HNU6.3052/notes-cours-1.html) - [Cours 2](https://gromettoclara.github.io/HNU6.3052/notes-cours-2.html) - [Cours 3](https://gromettoclara.github.io/HNU6.3052/notes-cours-3.html)
+[Cours 1](https://gromettoclara.github.io/HNU6.3052/notes-cours-1.html) - [Cours 2](https://gromettoclara.github.io/HNU6.3052/notes-cours-2.html) - [Cours 3](https://gromettoclara.github.io/HNU6.3052/notes-cours-3.html) - [Cours 4](https://gromettoclara.github.io/HNU6.3052/notes-cours-4.html)
 
 ## Cheatsheet des commandes
 
