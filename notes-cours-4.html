@@ -94,7 +94,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#les-principes-du-langage-xpath" id="toc-les-principes-du-langage-xpath" class="nav-link" data-scroll-target="#les-principes-du-langage-xpath">Les principes du langage XPath</a></li>
   <li><a href="#chemin-absolu-vs.-chemin-relatif" id="toc-chemin-absolu-vs.-chemin-relatif" class="nav-link" data-scroll-target="#chemin-absolu-vs.-chemin-relatif">Chemin absolu vs.&nbsp;chemin relatif</a></li>
   <li><a href="#désignation-dune-localisation" id="toc-désignation-dune-localisation" class="nav-link" data-scroll-target="#désignation-dune-localisation">Désignation d’une localisation</a></li>
-  <li><a href="#types-de-nœuds-courants-qui-cherche-t-ton" id="toc-types-de-nœuds-courants-qui-cherche-t-ton" class="nav-link" data-scroll-target="#types-de-nœuds-courants-qui-cherche-t-ton">Types de nœuds courants : <em>qui cherche-t-ton</em> ?</a></li>
+  <li><a href="#types-de-nœuds-courants-qui-attrape-t-ton" id="toc-types-de-nœuds-courants-qui-attrape-t-ton" class="nav-link" data-scroll-target="#types-de-nœuds-courants-qui-attrape-t-ton">Types de nœuds courants : <em>qui attrape-t-ton</em> ?</a></li>
   <li><a href="#deux-opérateurs-bien-pratiques" id="toc-deux-opérateurs-bien-pratiques" class="nav-link" data-scroll-target="#deux-opérateurs-bien-pratiques">Deux opérateurs bien pratiques…</a></li>
   <li><a href="#les-axes" id="toc-les-axes" class="nav-link" data-scroll-target="#les-axes">Les axes</a></li>
   <li><a href="#les-abréviations-daxe" id="toc-les-abréviations-daxe" class="nav-link" data-scroll-target="#les-abréviations-daxe">Les abréviations d’axe</a></li>
@@ -166,7 +166,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>Le <strong>nœud Attribut</strong> (<code>Attribute Node</code>) : Les attributs d’une balise (ex: <code>id="123"</code>). Il est rattaché à un élément (cet élément est son parent) mais n’est pas considéré comme un enfant de cet élément dans la navigation standard de l’arbre.</li>
 <li>Le <strong>nœud Texte</strong> (<code>Text Node</code>) : Les données textuelles brutes situées à l’intérieur des éléments. Les nœuds <em>texte</em> ne peuvent pas avoir d’enfants.</li>
 <li>Le <strong>nœud Espace de noms</strong> (<code>Namespace Node</code>) : Préfixe associé à une URI. Chaque élément porte autant de <em>nœuds espace de noms</em> que de déclarations : celles qu’il déclare lui-même et celles qu’il hérite de ses ancêtres. Comme les attributs, ils ont l’élément pour parent mais ne sont pas ses enfants.</li>
-<li>Le <strong>nœud Instruction de traitement</strong> (<code>Processing Instruction Node</code>) : transmet une <strong>information à l’application</strong> qui lit le document, sans faire partie du contenu. Syntaxe : <code>&lt;?cible données?&gt;</code>, où la cible nomme l’application visée.</li>
+<li>Le <strong>nœud Instruction de traitement</strong> (<code>Processing Instruction Node</code>) : transmet une <strong>information à l’application</strong> qui lit le document.</li>
 </ol>
 <p>Par exemple pour associer une feuille de style XSLT : <code>&lt;?xml-stylesheet type="text/xsl" href="style.xsl"?&gt;</code>indique au navigateur (ou à tout processeur) quelle feuille de style appliquer au document.</p>
 <ol start="7" type="1">
@@ -190,9 +190,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <pre><code>• [Nœud Document] (Racine de l'arbre)
 └── [Nœud Élément] bibliotheque
 └── [Nœud Élément] livre
-├── [Nœud Attribut] id (valeur: "01")
-└── [Nœud Élément] titre
-└── [Nœud Texte] "Le Hobbit"</code></pre>
+    ├── [Nœud Attribut] id (valeur: "01")
+    └── [Nœud Élément] titre
+    └── [Nœud Texte] "Le Hobbit"</code></pre>
 </section>
 <section id="caractéristiques-de-larbre-xdm" class="level3">
 <h3 class="anchored" data-anchor-id="caractéristiques-de-larbre-xdm">Caractéristiques de l’arbre XDM</h3>
@@ -228,7 +228,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="comment-pratiquer" class="level3">
 <h3 class="anchored" data-anchor-id="comment-pratiquer">Comment pratiquer ?</h3>
-<p>Oxygen permet de surligner les nœuds sélectionnés par un chemin entré dans une zone de saisie (<code>Fenêtre</code> &gt; <code>Afficher la vue</code> &gt; <code>Constructeur Xpath / XQuery</code>.</p>
+<p>Oxygen permet de surligner les nœuds sélectionnés par un chemin entré dans une zone de saisie (<code>Fenêtre</code> &gt; <code>Afficher la vue</code> &gt; <code>Constructeur Xpath / XQuery</code>).</p>
 </section>
 <section id="les-principes-du-langage-xpath" class="level3">
 <h3 class="anchored" data-anchor-id="les-principes-du-langage-xpath">Les principes du langage XPath</h3>
@@ -266,8 +266,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>La syntaxe de trajet la plus verbeuse est donc : <code>/child::bibliotheque/child::rayon/child::livre[@lang="fr"]/titre</code></p>
 <p>Mais écrire <code>child::</code> partout est lourd. Comme c’est la direction par défaut (aller vers les enfants), on peut l’omettre : <code>/bibliotheque/livre[@langue="fr"]/titre</code></p>
 </section>
-<section id="types-de-nœuds-courants-qui-cherche-t-ton" class="level3">
-<h3 class="anchored" data-anchor-id="types-de-nœuds-courants-qui-cherche-t-ton">Types de nœuds courants : <em>qui cherche-t-ton</em> ?</h3>
+<section id="types-de-nœuds-courants-qui-attrape-t-ton" class="level3">
+<h3 class="anchored" data-anchor-id="types-de-nœuds-courants-qui-attrape-t-ton">Types de nœuds courants : <em>qui attrape-t-ton</em> ?</h3>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -299,9 +299,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tbody>
 </table>
 <p>Exemples :</p>
-<p><code>/TEI/teiHeader//titleStmt/title</code> L’élément <code>title</code> et son contenu <code>&lt;title type="play"&gt;Le Misanthrope&lt;/title&gt;</code></p>
+<p><code>/TEI/teiHeader//titleStmt/title</code> L’élément <code>title</code> et son contenu <code>&lt;title type="main"&gt;Le Misanthrope&lt;/title&gt;</code></p>
 <p><code>/TEI/teiHeader//titleStmt/title/text()</code> La chaîne de caractère contenu dans l’élément <code>title</code> “Le Misanthrope”</p>
-<p><code>/TEI/teiHeader//titleStmt/title/@type</code> La valeur de l’attribut type de l’élément <code>title</code> “play”</p>
+<p><code>/TEI/teiHeader//titleStmt/title/@type</code> La valeur de l’attribut type de l’élément <code>title</code> “main”</p>
 </section>
 <section id="deux-opérateurs-bien-pratiques" class="level3">
 <h3 class="anchored" data-anchor-id="deux-opérateurs-bien-pratiques">Deux opérateurs bien pratiques…</h3>
@@ -420,9 +420,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </table>
 <p><strong>Quelques exemples de fonctions :</strong></p>
 <p><em>Sélectionner le dernier vers du poème</em></p>
-<p><code>(//l)[count(//l)]</code> ⚠️ parenthèses pour regrouper tous les éléments <code>l</code> ; sans elles l’expression sélectionne parmi les frères et sœurs</p>
-<p><code>count()</code> compte le nombre de l dans le document ou parmi les frères et sœurs</p>
-<p><em>Sélectionner tous les <code>lg</code> sauf le premier</em></p>
+<p><code>(//l)[count(//l)]</code> parenthèses pour regrouper tous les éléments <code>l</code> ; sans elles l’expression sélectionne parmi les frères et sœurs</p>
+<p><code>count()</code> compte le nombre de l dans le document <em>Sélectionner tous les <code>lg</code> sauf le premier</em></p>
 <p><code>//lg[position() != 1]</code></p>
 </section>
 </section>
@@ -439,7 +438,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>W3C Schema</li>
 </ul>
 <p>+ Schematron → un langage de modélisation de contraintes utilisé pour restreindre le contenu autorisé dans un document, d’une manière que les langages de schéma seuls ne permettent pas de gérer.</p>
-<p> : un schéma est document définissant un ensemble de règles concernant la structure et le contenu de fichiers XML pour permettre leur validation.</p>
 <p>Un schéma peut dire :</p>
 <ul>
 <li>quels <strong>éléments</strong> sont autorisés</li>
@@ -485,7 +483,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="even">
 <td><code>&lt;!ATTLIST chapitre n CDATA #REQUIRED&gt;</code></td>
-<td><code>&lt;chapitre&gt;</code> possède un attribut <code>n</code>, de type texte, obligatoire</td>
+<td><code>&lt;chapitre&gt;</code> possède un attribut <code>n</code>, de type texte libre, obligatoire</td>
 </tr>
 </tbody>
 </table>
@@ -527,9 +525,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td><code>(titre, paragraphe)</code></td>
 </tr>
 <tr class="odd">
-<td><code>\|</code></td>
+<td><code>&amp;#124;</code></td>
 <td><strong>choix</strong> : l’un ou l’autre</td>
-<td><code>(note \| ref)</code></td>
+<td><code>(note &amp;#124; ref)</code></td>
 </tr>
 <tr class="even">
 <td><code>#PCDATA</code></td>
@@ -560,11 +558,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">xs:complexType</span>&gt;</span>
 <span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>      &lt;<span class="kw">xs:sequence</span>&gt;</span>
 <span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>        &lt;<span class="kw">xs:element</span><span class="ot"> name=</span><span class="st">"titre"</span><span class="ot"> type=</span><span class="st">"xs:string"</span>/&gt;</span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>        &lt;<span class="kw">xs:element</span><span class="ot"> name=</span><span class="st">"paragraphe"</span><span class="ot"> type=</span><span class="st">"xs:string"</span><span class="ot"> minOccurs=</span><span class="st">"0"</span><span class="ot"> maxOccurs=</span><span class="st">"unbounded"</span>/&gt;</span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>      &lt;/<span class="kw">xs:sequence</span>&gt;</span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>      &lt;<span class="kw">xs:attribute</span><span class="ot"> name=</span><span class="st">"chap"</span><span class="ot"> type=</span><span class="st">"xs:positiveInteger"</span><span class="ot"> use=</span><span class="st">"required"</span>/&gt;</span>
-<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>    &lt;/<span class="kw">xs:complexType</span>&gt;</span>
-<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>&lt;/<span class="kw">xs:schema</span>&gt; </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>        &lt;<span class="kw">xs:element</span><span class="ot"> name=</span><span class="st">"paragraphe"</span><span class="ot"> type=</span><span class="st">"xs:string"</span><span class="ot"> minOccurs=</span><span class="st">"0"</span> </span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="ot">                    maxOccurs=</span><span class="st">"unbounded"</span>/&gt;</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>      &lt;/<span class="kw">xs:sequence</span>&gt;</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>      &lt;<span class="kw">xs:attribute</span><span class="ot"> name=</span><span class="st">"chap"</span><span class="ot"> type=</span><span class="st">"xs:positiveInteger"</span><span class="ot"> use=</span><span class="st">"required"</span>/&gt;</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>    &lt;/<span class="kw">xs:complexType</span>&gt;</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>&lt;/<span class="kw">xs:schema</span>&gt; </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <p>Vous pouvez constater que c’est déjà plus verbeux.</p>
 <section id="comment-le-lire-1" class="level4">
 <h4 class="anchored" data-anchor-id="comment-le-lire-1">Comment le lire ?</h4>
@@ -710,7 +709,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h4 class="anchored" data-anchor-id="ce-que-rng-apporte">Ce que RNG apporte</h4>
 <ul>
 <li>Il est plus simple, plus compacte, moins verbeux que XML Schema</li>
-<li>Il gère les espaces de noms. Il permet d’associer un préfixe ou un URI spécifique à chaque élément. Donc le schéma RNG garantit que le validateur ne confondra pas deux balises identiques appartenant à des contextes différents.</li>
+<li>Il gère les espaces de noms. Il permet d’associer un préfixe ou un URI spécifique à chaque élément. Donc le validateur ne confondra pas deux balises identiques appartenant à des applications différentes.</li>
 <li>Il est compatible avec XML Schema donc RelaxNG ne définit que la structure (comme les DTD) et utilise W3C XML Schema pour le typage des données.</li>
 </ul>
 </section>
