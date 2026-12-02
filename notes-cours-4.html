@@ -192,7 +192,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 └── [Nœud Élément] livre
     ├── [Nœud Attribut] id (valeur: "01")
     └── [Nœud Élément] titre
-    └── [Nœud Texte] "Le Hobbit"</code></pre>
+        └── [Nœud Texte] "Le Hobbit"</code></pre>
 </section>
 <section id="caractéristiques-de-larbre-xdm" class="level3">
 <h3 class="anchored" data-anchor-id="caractéristiques-de-larbre-xdm">Caractéristiques de l’arbre XDM</h3>
@@ -307,8 +307,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h3 class="anchored" data-anchor-id="deux-opérateurs-bien-pratiques">Deux opérateurs bien pratiques…</h3>
 <p><strong><code>*</code> Remplace n’importe quel nœud</strong></p>
 <p><code>/TEI/teiHeader/*</code> : Tout ce qui est contenu dans le <code>teiHeader</code></p>
-<p><code>/TEI/teiHeader/*/div</code> : Toute <code>div</code> contenue dans un sous-élément du <code>teiHeader</code></p>
-<p><code>/TEI/teiHeader//div</code> : fonctionne aussi…</p>
+<p><code>/TEI/teiHeader//div</code> : Toute <code>div</code> contenue dans un sous-élément du <code>teiHeader</code></p>
 <p><strong><code>|</code> Pour combiner deux ensembles de nœuds</strong></p>
 <p><code>/TEI/teiHeader | /TEI/text/body</code> : Le <code>teiHeader</code> et le <code>body</code></p>
 <p>L’ordre des chemins doit suivre l’ordre d’apparition dans le document. Par exemple, <code>/TEI/text|/TEI/teiHeader</code> ne sélectionne que le text.</p>
